@@ -27,7 +27,7 @@
   .level{left:50%!important;bottom:64px!important;transform:translateX(-50%);width:220px;text-align:center;font-size:8px!important}.level .xp-track{height:3px!important}
   .side-actions{top:64px!important;left:auto!important;right:10px!important;display:flex;flex-direction:column;gap:6px}.side-actions .action{height:30px!important;width:82px!important;font-size:8px!important;padding:0!important}
   .top{top:env(safe-area-inset-top)!important;padding:10px 12px 0!important;left:0!important;right:0!important}.brand{font-size:11px!important}.brand small{font-size:7px!important}.right-top{font-size:8px!important}.objective{top:14px!important;font-size:8px!important;max-width:42%;line-height:1.25}.objective span{display:none!important}
-  .maplabel{top:auto!important;bottom:155px!important;left:12px!important;font-size:7px!important}.minimap{left:12px!important;bottom:170px!important;width:122px!important;height:82px!important}
+  .maplabel{top:94px!important;bottom:auto!important;left:12px!important;font-size:7px!important}.minimap{left:12px!important;top:112px!important;bottom:auto!important;width:122px!important;height:82px!important}
   .toast{top:86px!important;font-size:9px!important}.bossbar{top:50px!important;width:min(58%,360px)!important}
   .panel.character{width:calc(100vw - 28px)!important;max-height:calc(100vh - 110px)!important;overflow:auto}.panel-heading{font-size:22px!important}.node-row{grid-template-columns:1fr!important}.stats{grid-template-columns:repeat(2,1fr)!important}.weapon-actions{flex-wrap:wrap}.weapon-actions button{flex:1 1 70px}
   .intro-card{width:min(92vw,420px)!important;padding:28px 22px!important}.intro-card .title{font-size:44px!important}.intro-copy{font-size:12px!important}.controls{display:none!important}
@@ -35,11 +35,11 @@
 @media (hover:none) and (pointer:coarse) and (max-height:500px){
   .mobile-controls{height:calc(138px + env(safe-area-inset-bottom));padding-bottom:calc(6px + env(safe-area-inset-bottom))}
   .mobile-controls .stick{width:92px;height:92px;flex-basis:92px}.touch-btns{width:148px;height:112px}.touch-btn{width:50px;height:50px}#touchAttack{width:62px;height:62px}
-  .bottom,.level,.maplabel,.minimap{display:none!important}.side-actions{top:56px!important}.objective{top:10px!important}
+  .bottom,.level{display:none!important}.side-actions{top:56px!important}.objective{top:10px!important}.maplabel{display:block!important;top:82px!important;left:12px!important}.minimap{display:block!important;top:100px!important;left:12px!important}
 }
 @media (hover:none) and (pointer:coarse) and (orientation:portrait){
   .mobile-controls{padding-left:calc(12px + env(safe-area-inset-left));padding-right:calc(12px + env(safe-area-inset-right))}.mobile-controls .stick{width:104px;height:104px;flex-basis:104px}.touch-btns{width:156px;height:124px}.touch-btn{width:54px;height:54px}#touchAttack{width:68px;height:68px}#touchDash{right:48px}
-  .objective{max-width:34%;font-size:7px!important}.brand{max-width:92px}.right-top{max-width:54px}.minimap{bottom:174px!important;width:104px!important;height:70px!important}.maplabel{bottom:154px!important}
+  .objective{max-width:34%;font-size:7px!important}.brand{max-width:92px}.right-top{max-width:54px}.minimap{top:112px!important;left:12px!important;bottom:auto!important;width:104px!important;height:70px!important}.maplabel{top:94px!important;left:12px!important;bottom:auto!important}
   .bottom .orb-wrap:first-child{left:calc(50% - 96px)}
 }
 
@@ -65,7 +65,7 @@
 </div>
 <script>
 (()=>{'use strict';const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d'),mini=document.querySelector('#minimap'),mx=mini.getContext('2d');let W,H,DPR,run=false,last=0,timer=0,shake=0,menuPaused=false;
-const world={w:2100,h:1650};const player={x:1050,y:840,r:16,hp:100,maxHp:100,mana:60,maxMana:60,damage:24,speed:190,level:1,xp:0,nextXp:80,kills:0,essence:0,relics:[],weapons:[],equipped:null,flasks:3,attackCd:0,skillCd:0,dashCd:0,dashT:0,invuln:0,dir:0,swingT:0,swingDuration:.28,swingRange:112,swingSide:1};let enemies=[],particles=[],drops=[],projectiles=[],keys={},pointer={x:0,y:0,down:false},attackHeld=false,cam={x:1050,y:840},wave=1,spawnCount=0,waveWait=0,waveClearWait=0,boss=null,toastTimer=0,moveVector={x:0,y:0};
+const world={w:2800,h:2200};const player={x:1400,y:1100,r:16,hp:100,maxHp:100,mana:60,maxMana:60,damage:24,speed:190,level:1,xp:0,nextXp:80,kills:0,essence:0,relics:[],weapons:[],equipped:null,flasks:3,attackCd:0,skillCd:0,dashCd:0,dashT:0,invuln:0,dir:0,swingT:0,swingDuration:.28,swingRange:112,swingSide:1};let enemies=[],particles=[],drops=[],projectiles=[],keys={},pointer={x:0,y:0,down:false},attackHeld=false,cam={x:1400,y:1100},wave=1,spawnCount=0,waveWait=0,waveClearWait=0,boss=null,toastTimer=0,moveVector={x:0,y:0};
  const landmarks=[
   {id:'shrine',type:'shrine',x:720,y:620,name:'Shrine of the Ashen Thorn',prompt:'Restore vitality',used:false},
   {id:'reliquary',type:'reliquary',x:1480,y:520,name:'Veil Reliquary',prompt:'Claim lost essence',used:false},
@@ -108,7 +108,7 @@ function startGame(){
 }
 const startButton=document.querySelector('#start');
 if(startButton){startButton.addEventListener('click',startGame,{once:false})}
-document.querySelector('#retry').onclick=()=>{Object.assign(player,{x:1050,y:840,hp:100,maxHp:100,mana:60,maxMana:60,damage:24,level:1,xp:0,nextXp:80,kills:0,essence:0,relics:[],weapons:[],equipped:null,galeTimer:0,flasks:3});wave=1;enemies=[];drops=[];particles=[];boss=null;startGame()};document.querySelector('#continue').onclick=()=>{wave++;boss=null;startGame();};
+document.querySelector('#retry').onclick=()=>{Object.assign(player,{x:1400,y:1100,hp:100,maxHp:100,mana:60,maxMana:60,damage:24,level:1,xp:0,nextXp:80,kills:0,essence:0,relics:[],weapons:[],equipped:null,galeTimer:0,flasks:3});wave=1;enemies=[];drops=[];particles=[];boss=null;startGame()};document.querySelector('#continue').onclick=()=>{wave++;boss=null;startGame();};
 function startWave(){waveClearWait=0;spawnCount=wave===4?1:Math.min(4+wave*2,14);waveWait=1.2;document.querySelector('#wave').textContent=levelRoman(wave);document.querySelector('#statWave').textContent=levelRoman(wave);showToast(wave===4?'THE WARDEN STIRS...':`WAVE ${levelRoman(wave)} — THE DEAD APPROACH`);if(wave===4){spawnCount=0;setTimeout(()=>{if(run&&!boss){boss={x:rand(380,1720),y:rand(310,1370),r:40,hp:650,maxHp:650,attack:0,hit:0};document.querySelector('#bossbar').classList.add('show');}},1700)}}
 const enemyTypes=[
  {name:'Hollow',kind:'hollow',r:14,hp:38,speed:68,damage:8,range:26,cooldown:1.15,color:'#29241d'},
@@ -129,10 +129,10 @@ function drawGround(){
  // continuous stylized woodland canopy mass
  ctx.save();ctx.globalAlpha=.76;ctx.fillStyle='#0a120d';for(let i=0;i<18;i++){let bx=i*145-220,by=i%2?22:-18;ctx.beginPath();ctx.arc(bx,by,105,0,Math.PI*2);ctx.arc(bx+48,by+18,82,0,Math.PI*2);ctx.fill();bx=i*155-180;by=H-i%3*18+28;ctx.beginPath();ctx.arc(bx,by,118,0,Math.PI*2);ctx.arc(bx-52,by-20,84,0,Math.PI*2);ctx.fill()}ctx.restore();
  // fixed gnarled paths and clearings, projected in world space
- const paths=[{x:1050,y:840,r:420},{x:960,y:760,r:180},{x:1450,y:540,r:120},{x:720,y:620,r:118},{x:1600,y:1180,r:130}];
+ const paths=[{x:1400,y:1100,r:420},{x:1250,y:1020,r:180},{x:1480,y:520,r:120},{x:720,y:620,r:118},{x:1600,y:1180,r:130},{x:2100,y:1500,r:210},{x:2200,y:780,r:180}];
  for(let c of paths){let p=groundPoint(c.x,c.y);ctx.save();ctx.translate(p.x,p.y);ctx.scale(c.r/210,c.r/210*.62);ctx.fillStyle='#26251d';ctx.beginPath();ctx.ellipse(0,0,210,210,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#4a4637';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,196,196,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
  // pale stone road from the southern entrance to the central clearing
- ctx.save();ctx.globalCompositeOperation='source-over';for(let i=0;i<18;i++){let t=i/17,x=1050+(i-9)*26,y=1450-i*36,p=groundPoint(x,y);let n=(i%3)*7-7;ctx.fillStyle=i%2?'#34372f':'#3d3d31';ctx.beginPath();ctx.ellipse(p.x+n,p.y,34-n*.2,11,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#66604c';ctx.lineWidth=1;ctx.stroke()}ctx.restore();
+ ctx.save();ctx.globalCompositeOperation='source-over';for(let i=0;i<18;i++){let t=i/17,x=1400+(i-9)*26,y=1700-i*36,p=groundPoint(x,y);let n=(i%3)*7-7;ctx.fillStyle=i%2?'#34372f':'#3d3d31';ctx.beginPath();ctx.ellipse(p.x+n,p.y,34-n*.2,11,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#66604c';ctx.lineWidth=1;ctx.stroke()}ctx.restore();
  // fixed mossy pools and roots
  const pools=[[420,470,55,22],[1780,820,70,25],[390,1280,62,20],[1240,1390,48,18],[920,330,44,16]];
  for(let i=0;i<pools.length;i++){let p=groundPoint(pools[i][0],pools[i][1]);ctx.save();ctx.translate(p.x,p.y);ctx.rotate((i%3-.5)*.18);ctx.fillStyle='#091715';ctx.beginPath();ctx.ellipse(0,0,pools[i][2],pools[i][3],0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#3e5a4a';ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle='#25372d';ctx.lineWidth=1;for(let r=0;r<3;r++){ctx.beginPath();ctx.moveTo(-pools[i][2]*.55,r*7-8);ctx.quadraticCurveTo(0,r*4-5,pools[i][2]*.55,r*7-8);ctx.stroke()}ctx.restore()}
