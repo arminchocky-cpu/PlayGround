@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a2d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23101a2d'/%3E%3Cpath d='M32 12l5.2 13.2L51 30l-13.8 4.8L32 48l-5.2-13.2L13 30l13.8-4.8z' fill='%23c8f36c'/%3E%3C/svg%3E">
+  <title>Mythlings — Elemental League</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mythlings home"><span class="brand-mark">✦</span><span>MYTHLINGS<span class="brand-sub">ELEMENTAL LEAGUE</span></span></a>
+      <div class="league-pill"><span class="live-dot"></span> TRAIL CHALLENGE <span class="pill-divider"></span><span id="round-label">ROUND 01 / 04</span></div>
+      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Sound on">♫</button>
+    </header>
+
+    <section class="battle-card" aria-label="Creature battle">
+      <div class="battle-topline"><div><span class="eyebrow">WILDSHORE TRAIL</span><span class="weather">☀ &nbsp;Clear skies</span></div><div class="progress-wrap"><span>LEAGUE PROGRESS</span><div class="progress-dots" id="progress-dots"></div></div></div>
+      <div class="arena" id="arena">
+        <div class="arena-glow"></div><div class="sun-orb"></div>
+        <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="ridge ridge-back"></div><div class="ridge ridge-front"></div>
+        <div class="battle-status" id="battle-status"><span class="status-icon">⚔</span><span id="status-text">A challenger approaches!</span></div>
+        <div class="combatant enemy-combatant" id="enemy-combatant">
+          <div class="combatant-info enemy-info"><div class="name-row"><span class="creature-name" id="enemy-name">Cindercub</span><span class="level-tag" id="enemy-level">Lv. 04</span></div><div class="type-tag" id="enemy-type">✦ FLAME</div><div class="hp-track"><div class="hp-fill enemy-hp" id="enemy-hp-fill"></div></div><div class="hp-caption"><span>VITALITY</span><span id="enemy-hp-text">42 / 42</span></div></div>
+          <div class="monster-wrap enemy-monster" id="enemy-art"></div>
+        </div>
+        <div class="combatant player-combatant" id="player-combatant">
+          <div class="monster-wrap player-monster" id="player-art"></div>
+          <div class="combatant-info player-info"><div class="name-row"><span class="creature-name" id="player-name">Spriggle</span><span class="level-tag" id="player-level">Lv. 05</span></div><div class="type-tag" id="player-type">✦ GROVE</div><div class="hp-track"><div class="hp-fill player-hp" id="player-hp-fill"></div></div><div class="hp-caption"><span>VITALITY</span><span id="player-hp-text">54 / 54</span></div></div>
+        </div>
+        <div class="arena-ground"></div>
+        <div class="sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
+      </div>
+      <div class="battle-bottom">
+        <aside class="party-rail"><div class="rail-title">YOUR PARTY <span id="party-count">01 / 03</span></div><div id="party-list" class="party-list"></div><div class="rail-note">Choose a Mythling to switch</div></aside>
+        <section class="action-area" id="action-area">
+          <div class="action-head"><div><span class="eyebrow">YOUR TURN</span><h1>What will <span id="active-name-inline">Spriggle</span> do?</h1></div><div class="turn-hint">Pick a move to attack <span class="keycap">1—4</span></div></div>
+          <div class="move-grid" id="move-grid"></div>
+          <div class="utility-row"><button class="utility-button" id="potion-button"><span class="utility-icon potion-icon">✚</span><span><b>Field tonic</b><small>Restore 24 HP</small></span><span class="utility-count" id="potion-count">× 2</span></button><button class="utility-button" id="orb-button"><span class="utility-icon orb-icon">◉</span><span><b>Wild orb</b><small id="orb-hint">Recruit a Mythling</small></span><span class="utility-count" id="orb-count">× 3</span></button><div class="battle-log" id="battle-log" aria-live="polite"><span class="log-mark">✦</span><span id="log-text">The trail is quiet… for now.</span></div></div>
+        </section>
+      </div>
+    </section>
+    <footer class="footer"><span>✦ &nbsp;A little courage goes a long way.</span><span>ELEMENTS MATTER &nbsp;·&nbsp; <b>FLAME <i>›</i> GROVE <i>›</i> TIDE <i>›</i> FLAME</b></span></footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
